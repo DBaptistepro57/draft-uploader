@@ -1,10 +1,15 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Draft Uploader – autorisation</title>
-<style>body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:640px;margin:40px auto;padding:0 20px;line-height:1.6;color:#222}code{display:block;word-break:break-all;background:#f2f2f2;padding:12px;border-radius:8px;margin:12px 0}</style></head><body>
-<h1>Draft Uploader</h1><div id="r">Chargement…</div>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Draft Uploader – Authorization</title>
+<style>body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:640px;margin:40px auto;padding:0 20px;line-height:1.6;color:#222;background:#fafafa}.card{background:#fff;border:1px solid #e5e5e5;border-radius:14px;padding:22px}code{display:block;word-break:break-all;background:#f2f2f2;padding:12px;border-radius:8px;margin:12px 0}.ok{color:#0a7d32;font-weight:600}.btn{background:#111;color:#fff;border:0;border-radius:10px;padding:10px 16px;cursor:pointer}a{color:#0a58ca}</style></head><body>
+<h1>Draft Uploader</h1><div class="card" id="r">Loading…</div>
+<p><a href="app.html">← Back to dashboard</a></p>
 <script>
-var p=new URLSearchParams(location.search),c=p.get("code"),e=p.get("error"),r=document.getElementById("r");
-if(c){r.innerHTML="<p>Autorisation réussie. Copie ce code et colle-le là où Claude te l'a demandé. Il n'est valable que quelques minutes.</p><code></code>";r.querySelector("code").textContent=c;}
-else if(e){r.textContent="Autorisation refusée ou erreur : "+e;}
-else{r.textContent="Cette page reçoit la réponse de TikTok après l'autorisation de l'application. Rien à faire ici.";}
+var p=new URLSearchParams(location.search),c=p.get("code"),e=p.get("error"),st=p.get("state"),r=document.getElementById("r");
+var exp=sessionStorage.getItem("tt_state");
+if(c&&exp&&st!==exp){r.textContent="Security check failed (state mismatch). Please start again from the dashboard.";}
+else if(c){r.innerHTML='<div class="ok">✓ TikTok authorization received</div><p>Final step: copy this one-time code and give it to the Draft Uploader setup (it expires in a few minutes and only works once).</p><code></code><button class="btn">Copy code</button>';
+  r.querySelector("code").textContent=c;
+  r.querySelector("button").onclick=function(){navigator.clipboard.writeText(c);this.textContent="Copied ✓";};}
+else if(e){r.textContent="Authorization cancelled or failed: "+e+" "+(p.get("error_description")||"");}
+else{r.textContent="This page receives TikTok's answer after you authorize the app.";}
 </script>
 <p style="font-size:.9em;color:#666">Not affiliated with or endorsed by TikTok. <a href="privacy.html">Privacy Policy</a></p></body></html>
