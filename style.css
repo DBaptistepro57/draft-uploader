@@ -1,0 +1,31 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;color:#1d1d1f;background:#fafafa}
+a{color:#0a58ca}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px}
+header.top{background:#fff;border-bottom:1px solid #e8e8e8;position:sticky;top:0;z-index:5}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.1em;color:#1d1d1f;text-decoration:none}
+.brand img{width:36px;height:36px;border-radius:9px}
+nav a{margin-left:18px;color:#444;text-decoration:none;font-size:.95em}
+nav a:hover{color:#000}
+.hero{padding:56px 0 40px;display:flex;gap:36px;align-items:center;flex-wrap:wrap}
+.hero img{width:180px;height:180px;border-radius:40px;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.hero h1{font-size:2.2em;line-height:1.2;margin:0 0 12px}
+.hero p{font-size:1.1em;color:#444;margin:0 0 20px;max-width:560px}
+.btn{display:inline-block;background:#111;color:#fff;border-radius:10px;padding:12px 20px;text-decoration:none;font-weight:600}
+.btn.alt{background:#fff;color:#111;border:1px solid #ccc;margin-left:8px}
+section{padding:36px 0;border-top:1px solid #ececec}
+section h2{font-size:1.5em;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:#fff;border:1px solid #e5e5e5;border-radius:14px;padding:20px}
+.card h3{margin:0 0 6px;font-size:1.08em}
+.card p{margin:0;color:#555}
+.step{font-weight:700;color:#0a58ca}
+details{background:#fff;border:1px solid #e5e5e5;border-radius:12px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+.doc{padding:36px 0}
+.doc h1{font-size:1.8em}
+.doc h2{font-size:1.2em;margin-top:1.6em}
+footer.bottom{border-top:1px solid #e8e8e8;background:#fff;margin-top:40px}
+footer.bottom .wrap{padding:24px 20px;font-size:.9em;color:#666;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer.bottom a{color:#666;margin-right:14px}
